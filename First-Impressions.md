@@ -1,5 +1,5 @@
 ## First Impressions
-It actually reminds me of Spring Boot in some ways, but a better analogy would be ExpressJS because of the simplicity of the routing, and the more functional nature of the routes.
+It actually reminds me of Spring Boot in some ways, but a better analogy would be ExpressJS because of the overall simplicity, and the more functional nature of the routes.
 
 ```python
 # The Hello World setup automatically by PyCharm (a Python IDE)
