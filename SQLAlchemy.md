@@ -20,6 +20,34 @@ class User(db.Model):
         return '<User %r>' % self.username
 ```
 
+#### To create the initial database
+Import the "db" object above and run the `SQLAlchemy.create_all()` method to create the tables and database:
+```python
+from yourapplication import db
+...
+db.create_all()
+```
+
+#### Inserting data
+```python
+from yourapplication import User
+
+# Creating users
+admin = User(username='admin', email='admin@example.com')
+guest = User(username='guest', email='guest@example.com')
+
+# Commit the User objects aobe to the database to perform the insert.
+db.session.add(admin)
+db.session.add(guest)
+db.session.commit()
+```
+
+### Retrieving data
+```python
+User.query.all()                                #Returns [<User u'admin'>, <User u'guest'>]
+User.query.filter_by(username='admin').first()  #Returns <User u'admin'>
+```
+
 ## References
 * http://flask-sqlalchemy.pocoo.org/2.3/quickstart/
 * https://www.sqlalchemy.org/
