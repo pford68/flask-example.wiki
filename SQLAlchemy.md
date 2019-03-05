@@ -85,6 +85,13 @@ class Foo(db.Model):
     profile = example.profile.init()          # Assign the profile to a reference to avoid garbage collection.
     ```
 
+    ```python
+    # example/__init__.py
+    from flask_sqlalchemy import SQLAlchemy
+
+    conn = SQLAlchemy()
+    ```
+
 
 ## References
 * http://flask-sqlalchemy.pocoo.org/2.3/quickstart/
