@@ -92,6 +92,9 @@ class Foo(db.Model):
     conn = SQLAlchemy()
     ```
 
+    * See the comments under [this StackOverflow answer](https://stackoverflow.com/q/51955457).
+     >I will suggest you to move db = SQLAlchemy() object instantiation to __init__.py in root module where you declare your models. Then try to import it in app, next do db.init_app(app) in init.py. Finally import db from __init__.py to your models.py – needtobe Aug 21 '18 at 20:53 
+
 
 ## References
 * http://flask-sqlalchemy.pocoo.org/2.3/quickstart/
