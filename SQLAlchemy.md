@@ -75,7 +75,7 @@ class Foo(db.Model):
     from example import conn
     from example.todo import Todo
     from example.configuration import get_config
-   import example.profile
+    import example.profile
 
 
     app = Flask(__name__)
