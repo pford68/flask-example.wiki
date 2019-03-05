@@ -41,6 +41,10 @@ db.session.add(admin)
 db.session.add(guest)
 db.session.commit()
 ```
+1. Create the model objects to insert.
+1. Add them to the session with `db.session.add()`.
+1. Commit them with `db.session.commit()`.
+
 
 #### Retrieving data
 ```python
