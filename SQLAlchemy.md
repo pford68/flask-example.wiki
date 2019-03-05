@@ -1,7 +1,7 @@
 SQLAlchemy is a Python database ORM toolkit.  You can use it with Flask (specifically with the `flask_alchemy` module) to interact with SQL databases.
 
 ## Up and running
-### Example
+### Example<sup>[1](#init_app)</sup>
 ```python
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
@@ -62,6 +62,28 @@ class Foo(db.Model):
         super(Foo, self).__init__(**kwargs)
         # do custom stuff
 ```
+
+## Notes
+1. <a name="init_app"></a>Note the problem in this example.  We have to create the Flask app and pass it to the SQLAlchemy factory.  That creates the potential for circular dependencies when the Model classes to separate files, outside the application file:  the application needs to import the Models (at least indirectly, yet the models need the SqlAlchemy object, and need the application in order to initialize it.  The solution is three-fold:
+   1. Call the `SQLAlchemy()` factory in `__init__.py` and import the resulting SQLAlchemy instance in other files.
+   1. Call `SQLAlchemy()` without arguments in step 1 above.
+   1. Later, after creating the Flask application object, pass it to the SQLAlchemy object, imported from `__init__.py`, with `init_app()`.
+
+   ```python
+    # example/application.py
+    from flask import Flask, jsonify
+    from example import conn
+    from example.todo import Todo
+    from example.configuration import get_config
+   import example.profile
+
+
+    app = Flask(__name__)
+    app.config.from_object(get_config())      # Configuring the app based on the Configuration class
+    app.app_context().push()                  # Necessary for the next line to add the app to the SQLAlchemy object.
+    conn.init_app(app)                        # Initializing the global SQLAlchemy object after the app has been created.
+    profile = example.profile.init()          # Assign the profile to a reference to avoid garbage collection.
+    ```
 
 
 ## References
