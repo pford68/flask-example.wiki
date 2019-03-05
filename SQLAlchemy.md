@@ -52,6 +52,18 @@ User.query.all()                                #Returns [<User u'admin'>, <User
 User.query.filter_by(username='admin').first()  #Returns <User u'admin'>
 ```
 
+#### Model classes
+Usually you should not have to add a constructor (`__init__`) to your model classes because SQLAlchemy adds an implicit constructor to all model classes which accepts keyword arguments for all its columns and relationships. If you decide to override the constructor for any reason, make sure to keep accepting `**kwargs` and call the super constructor with those `**kwargs` to preserve this behavior:
+
+```python
+class Foo(db.Model):
+    # ...
+    def __init__(**kwargs):
+        super(Foo, self).__init__(**kwargs)
+        # do custom stuff
+```
+
+
 ## References
 * http://flask-sqlalchemy.pocoo.org/2.3/quickstart/
 * https://www.sqlalchemy.org/
