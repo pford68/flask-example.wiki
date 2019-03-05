@@ -1,4 +1,4 @@
-SQLAlchemy is a Python database ORM toolkit.  You can use it with Flask (specifically with the `flask_alchemy` module) to interact with SQL databases.
+SQLAlchemy is a Python database ORM toolkit.  You can use it with Flask (specifically with the `flask_alchemy` module) to interact with SQL databases.  It's like Hibernate for Python.
 
 ## Up and running
 ### Example<sup>[1](#init_app)</sup>
