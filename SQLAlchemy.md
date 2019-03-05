@@ -64,7 +64,7 @@ class Foo(db.Model):
 ```
 
 ## Notes
-1. <a name="init_app"></a>Note the problem in this example.  We have to create the Flask app and pass it to the SQLAlchemy factory.  That creates the potential for circular dependencies when the Model classes to separate files, outside the application file:  the application needs to import the Models (at least indirectly, yet the models need the SqlAlchemy object, and need the application in order to initialize it.  The solution is three-fold:
+1. <a name="init_app"></a>Note the problem in this example.  We have to create the Flask app and pass it to the SQLAlchemy factory.  That creates the potential for circular dependencies if move the Model classes to separate files (as we should):  the application needs to import the Models (at least indirectly, yet the models need the SqlAlchemy object, and need the application in order to initialize it.  The solution is three-fold:
    1. Call the `SQLAlchemy()` factory in `__init__.py` and import the resulting SQLAlchemy instance in other files.
    1. Call `SQLAlchemy()` without arguments in step 1 above.
    1. Later, after creating the Flask application object, pass it to the SQLAlchemy object, imported from `__init__.py`, with `init_app()`.
