@@ -42,7 +42,7 @@ db.session.add(guest)
 db.session.commit()
 ```
 
-### Retrieving data
+#### Retrieving data
 ```python
 User.query.all()                                #Returns [<User u'admin'>, <User u'guest'>]
 User.query.filter_by(username='admin').first()  #Returns <User u'admin'>
